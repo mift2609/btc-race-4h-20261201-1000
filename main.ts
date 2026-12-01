@@ -171,9 +171,10 @@ class PulseRider {
     }
 
     // Bank a third of the seat at each profit rung, one rung per fill.
+    const BANK_PARTS = 3n; // the seat banks one part in three per rung
     const rung = seat.banked === 0 ? TP1_BPS : seat.banked === 1 ? TP2_BPS : null;
     if (rung !== null && gain >= rung) {
-      const third = qty / 3n;
+      const third = qty / BANK_PARTS;
       if (third > 0n && state.value(SYMBOL, third, close) >= MIN_BUY_UNITS) {
         return [this.sellOrder(third, state.seq, 'ts')];
       }
